@@ -167,7 +167,6 @@ function setupDiscordHandle() {
 }
 
 const MEDIUM_PROFILE = "https://medium.com/@xukobong";
-const MEDIUM_FEED = "https://medium.com/feed/@xukobong";
 const CONTACT_FORM_ENDPOINT = "https://formsubmit.co/ajax/saviourukobong@gmail.com";
 
 function escapeHtml(value) {
@@ -178,19 +177,6 @@ function escapeHtml(value) {
     "\"": "&quot;",
     "'": "&#39;"
   }[ch]));
-}
-
-function plainText(html) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
-}
-
-function childText(item, names) {
-  for (const name of names) {
-    const node = [...item.children].find((child) => child.localName === name);
-    if (node && node.textContent.trim()) return node.textContent.trim();
-  }
-  return "";
 }
 
 function safeUrl(value) {
@@ -222,66 +208,47 @@ function mediumCard(post) {
   `;
 }
 
+function feedMessage(title, body, linkText) {
+  return `
+    <div class="feed-empty">
+      <h3>${title}</h3>
+      <p>${body}</p>
+      <a class="text-link" href="${MEDIUM_PROFILE}" target="_blank" rel="noopener noreferrer">${linkText} <span aria-hidden="true">↗</span></a>
+    </div>
+  `;
+}
+
 function renderMedium(posts) {
   const container = document.getElementById("medium-feed");
   if (!container) return;
 
   if (!posts.length) {
-    container.innerHTML = `
-      <p class="feed-status">No published stories in the feed yet. New articles will show up here.</p>
-      <a class="text-link" href="${MEDIUM_PROFILE}" target="_blank" rel="noopener noreferrer">Open Medium</a>
-    `;
+    container.innerHTML = feedMessage(
+      "First notes are on the way.",
+      "New posts show up here as soon as they’re published on Medium. Subscribe alongside to get them by email.",
+      "Follow on Medium"
+    );
     return;
   }
 
   container.innerHTML = posts.slice(0, 4).map(mediumCard).join("");
 }
 
-function postsFromXml(xml) {
-  const doc = new DOMParser().parseFromString(xml, "text/xml");
-  if (doc.querySelector("parsererror")) throw new Error("unreadable feed");
-  return [...doc.querySelectorAll("item")].map((item) => {
-    const html = childText(item, ["encoded", "description"]);
-    const excerpt = plainText(html).slice(0, 180);
-    return {
-      title: childText(item, ["title"]) || "Untitled",
-      link: childText(item, ["link"]) || MEDIUM_PROFILE,
-      date: childText(item, ["pubDate", "updated"]),
-      excerpt
-    };
-  });
-}
-
-function postsFromRss2Json(data) {
-  return (data.items || []).map((item) => ({
-    title: item.title || "Untitled",
-    link: item.link || MEDIUM_PROFILE,
-    date: item.pubDate || "",
-    excerpt: plainText(item.description || item.content || "").slice(0, 180)
-  }));
-}
-
 async function loadMedium() {
   const container = document.getElementById("medium-feed");
-  const feedUrl = encodeURIComponent(MEDIUM_FEED);
+  const apiBase = document.querySelector('meta[name="newsletter-api-url"]')?.content.trim() || window.location.origin;
   try {
-    const direct = await fetch(`https://api.allorigins.win/raw?url=${feedUrl}`);
-    if (!direct.ok) throw new Error("proxy");
-    renderMedium(postsFromXml(await direct.text()));
+    const response = await fetch(new URL("/api/medium", apiBase));
+    const data = await response.json();
+    if (!response.ok || !data.ok || !Array.isArray(data.posts)) throw new Error("feed unavailable");
+    renderMedium(data.posts);
   } catch (error) {
-    try {
-      const backup = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${feedUrl}`);
-      if (!backup.ok) throw new Error("rss2json");
-      const data = await backup.json();
-      if (data.status !== "ok") throw new Error("rss2json");
-      renderMedium(postsFromRss2Json(data));
-    } catch (backupError) {
-      if (container) {
-        container.innerHTML = `
-          <p class="feed-status">Stories didn’t load this time.</p>
-          <a class="text-link" href="${MEDIUM_PROFILE}" target="_blank" rel="noopener noreferrer">Open Medium</a>
-        `;
-      }
+    if (container) {
+      container.innerHTML = feedMessage(
+        "Notes couldn’t load right now.",
+        "The latest posts are still on Medium.",
+        "Read on Medium"
+      );
     }
   }
 }

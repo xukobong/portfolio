@@ -8,7 +8,8 @@ Matches the pixel-builder aesthetic: orange, purple, grid background, and the pr
 ## Files
 - `index.html` — main page
 - `style.css` — styles
-- `script.js` — project data + rendering
+- `script.js` — nav, GitHub activity, Notes feed, and form handling
+- `api/medium.js` — Vercel Function that serves the Medium feed as cached JSON
 - `avatar.png`, `profile.png`, `banner.png` — brand images
 
 ## Run locally
@@ -19,7 +20,10 @@ npx serve .
 ```
 
 ## Update projects
-Edit the `projects` array in `script.js`.
+Project cards are plain HTML in `index.html` (`#featured-grid` for case studies, `#projects-grid` for the rest). Case-study images are 1200×750 WebP screenshots.
+
+## Notes feed
+`/api/medium` fetches `https://medium.com/feed/@xukobong` on the server and Vercel caches the result for an hour, so the page doesn't depend on third-party CORS proxies. Posts appear automatically once they're published on Medium.
 
 ## Newsletter signup
 
