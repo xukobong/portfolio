@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Saviour Ukobong — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxanium:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Source for saviour-ukobong-cv.pdf. Print to PDF at A4 with margins "None"
+     and background graphics on. Colours mirror the portfolio, tuned for paper. */
+  @page { size: A4; margin: 13mm 15mm 12mm; }
+  :root {
+    --ink: #14161b;
+    --body: #3a3f4a;
+    --meta: #626977;
+    --line: #dfe2e8;
+    --orange: #e86a00;
+    --purple: #5b3fd0;
+    --panel: #f4f5f8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font: 400 9.6pt/1.5 "Inter", system-ui, sans-serif; color: var(--body); background: #fff; }
+  .page { max-width: 180mm; margin: 0 auto; }
+  @media screen { body { background: #e9ebef; } .page { background: #fff; padding: 13mm 15mm 12mm; max-width: 210mm; margin: 8mm auto; } }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  header { display: grid; grid-template-columns: auto 1fr; gap: 0 5mm; align-items: center; padding-bottom: 5mm; border-bottom: 2px solid var(--ink); }
+  .avatar { width: 21mm; height: 21mm; border: 1px solid var(--line); background: var(--panel); }
+  .avatar img { width: 100%; height: 100%; display: block; }
+  h1 { font: 700 23pt/1 "Oxanium", sans-serif; color: var(--ink); letter-spacing: -0.02em; }
+  h1 span { color: var(--orange); }
+  .role { margin-top: 1.6mm; font: 600 8.6pt/1.3 "Inter", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .role i { font-style: normal; color: var(--orange); margin: 0 0.35em; }
+  .contact { margin-top: 2.2mm; display: flex; flex-wrap: wrap; gap: 0.6mm 4mm; font-size: 8.6pt; color: var(--meta); }
+  .contact a { color: var(--ink); font-weight: 500; }
+
+  /* Sections */
+  section { margin-top: 5mm; }
+  h2 { display: flex; align-items: center; gap: 2.5mm; margin-bottom: 2.4mm; font: 600 8pt/1 "Inter", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  p + p { margin-top: 1.6mm; }
+  .summary p { font-size: 10pt; line-height: 1.55; color: var(--body); }
+  .summary strong { color: var(--ink); font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: 30mm 1fr; gap: 1.3mm 4mm; }
+  .skills dt { font-weight: 600; color: var(--ink); }
+  .skills dd { color: var(--body); }
+
+  .entry { break-inside: avoid; }
+  .page-two { break-before: page; margin-top: 0; }
+  h2 { break-after: avoid; }
+  .entry + .entry { margin-top: 3.6mm; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  h3 { font: 700 10.6pt/1.25 "Oxanium", sans-serif; color: var(--ink); letter-spacing: -0.005em; }
+  .org { font-weight: 600; color: var(--ink); }
+  .when { flex: none; font-size: 8.6pt; color: var(--meta); white-space: nowrap; }
+  .sub { font-size: 8.8pt; color: var(--meta); margin-top: 0.3mm; }
+  ul { margin-top: 1.4mm; padding-left: 4mm; }
+  li { margin-top: 0.7mm; }
+  li::marker { color: var(--orange); }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; }
+  .project { break-inside: avoid; padding-left: 3mm; border-left: 2px solid var(--line); }
+  .project.featured { border-left-color: var(--orange); }
+  .project h3 { font-size: 10pt; }
+  .project h3 small { font: 500 7.6pt/1 "Inter", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--purple); margin-left: 1.5mm; vertical-align: 0.15em; }
+  .project p { margin-top: 0.6mm; font-size: 9pt; line-height: 1.45; }
+  .project .url { display: block; margin-top: 0.6mm; font-size: 8.4pt; font-weight: 500; color: var(--orange); }
+  .more { margin-top: 2.8mm; font-size: 8.8pt; color: var(--meta); }
+  .more strong { color: var(--ink); font-weight: 600; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain li { margin-top: 0.9mm; }
+  .quote { margin-top: 5mm; padding: 3mm 4mm; border-left: 3px solid var(--orange); background: var(--panel); font: 600 9.4pt/1.45 "Oxanium", sans-serif; color: var(--ink); break-inside: avoid; }
+  .quote span { display: block; margin-top: 1mm; font: 500 8.4pt/1 "Inter", sans-serif; color: var(--meta); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="avatar"><img src="avatar.png" alt=""></div>
+    <div>
+      <h1>Saviour Ukobong <span>/</span> xukobong</h1>
+      <p class="role">AI Product Engineer<i>/</i>Full-Stack Developer<i>/</i>Web3 Builder</p>
+      <p class="contact">
+        <span>Abuja, Nigeria · Remote-friendly</span>
+        <a href="mailto:sgukobong@gmail.com">sgukobong@gmail.com</a>
+        <a href="https://xukobong.vercel.app">xukobong.vercel.app</a>
+        <a href="https://github.com/xukobong">github.com/xukobong</a>
+        <a href="https://www.linkedin.com/in/saviourukobong/">linkedin.com/in/saviourukobong</a>
+        <a href="https://x.com/xukobong">x.com/xukobong</a>
+      </p>
+    </div>
+  </header>
+
+  <section class="summary">
+    <h2>Profile</h2>
+    <p>AI product engineer and full-stack developer building <strong>AI-powered SaaS, workflow automation, EdTech, and Web3 products</strong>, from the interface to the API to the smart contract. Works mainly in <strong>React, Next.js, TypeScript, and Firebase</strong>, integrates <strong>Gemini, OpenAI, and Claude</strong> into production apps, and builds on <strong>Ethereum with Solidity</strong>.</p>
+    <p>Focused on practical tools for mobile-first and emerging-market users, and builds in public: live products, open repositories, shipping logs, and honest takes on what worked. Uses AI every day as a tool for the work, not a substitute for thinking it through.</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Frontend</dt><dd>React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, Progressive Web Apps</dd>
+      <dt>Backend &amp; cloud</dt><dd>Node.js, Firebase (Auth, Firestore, Functions, Storage), REST APIs, Google Cloud Run, Vercel</dd>
+      <dt>AI &amp; automation</dt><dd>Gemini, OpenAI, and Claude APIs, AI agents and chatbots, prompt engineering, n8n, Zapier</dd>
+      <dt>Web3</dt><dd>Solidity, Ethereum, smart contracts</dd>
+      <dt>Data &amp; tools</dt><dd>Firestore, Supabase, PostgreSQL (foundational), Airtable, Git &amp; GitHub, Docker (foundational), Postman</dd>
+      <dt>Product</dt><dd>Product and system design, LMS and EdTech platforms, rapid iteration, cross-functional collaboration</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="entry-head"><h3>AI Product Engineer · <span class="org">Asterverse Integrated Solutions</span></h3><span class="when">Jan 2025 – Present</span></div>
+      <p class="sub">Abuja, Nigeria</p>
+      <ul>
+        <li>Design and build AI-powered SaaS products and intelligent workflows end to end, from product architecture and feature planning to deployment.</li>
+        <li>Integrate Gemini, OpenAI, and Claude APIs into user-facing, AI-native applications.</li>
+        <li>Architect full-stack apps with React, TypeScript, Firebase, and modern frontend tooling, optimized for mobile-first, low-bandwidth use across emerging markets.</li>
+        <li>Build workflow automation with APIs, n8n, and cloud services to improve operational efficiency.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><h3>Apps &amp; Agents Developer · <span class="org">Crossing Party Lines</span></h3><span class="when">Feb 2026 – Present</span></div>
+      <p class="sub">Remote · Civil rights and social action</p>
+      <ul>
+        <li>Design and build lightweight apps and AI agents that support programs, training initiatives, and internal workflows.</li>
+        <li>Turn operational needs into working AI-assisted tools, refined with teams through iterative testing and feedback.</li>
+        <li>Build automation workflows that improve coordination, accessibility, and process efficiency.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head"><h3>LMS Specialist / Educational Systems Developer · <span class="org">Outsource Global</span></h3><span class="when">Feb 2024 – Jan 2025</span></div>
+      <ul>
+        <li>Designed and optimized digital learning systems for scalable training and educational workflows.</li>
+        <li>Built automated learner reporting and progress tracking to improve operational visibility.</li>
+        <li>Implemented LMS features for engagement, assessment, and structured learning, and improved usability with cross-functional teams.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-two">
+    <h2>Selected projects</h2>
+    <div class="projects">
+      <div class="project featured">
+        <h3>ResearchPals <small>Now building</small></h3>
+        <p>A research co-pilot for finding, reading, and working with credible sources.</p>
+        <a class="url" href="https://www.researchpals.com">researchpals.com</a>
+      </div>
+      <div class="project featured">
+        <h3>VennURL <small>Web</small></h3>
+        <p>Inspect a link’s destination, strip common tracking, and share it with context. A basic check works without an account.</p>
+        <a class="url" href="https://vennurl.com">vennurl.com</a>
+      </div>
+      <div class="project featured">
+        <h3>Way2Sign <small>Documents</small></h3>
+        <p>Sign, fill, scan, compress, and OCR PDFs in the browser. 19 free document tools; no account required and no watermark.</p>
+        <a class="url" href="https://way2sign.com">way2sign.com</a>
+      </div>
+      <div class="project">
+        <h3>Asterscholar <small>Research</small></h3>
+        <p>Grounds every sentence in peer-reviewed papers, and saves sources from the browser into the library.</p>
+        <a class="url" href="https://www.asterscholar.com">asterscholar.com</a>
+      </div>
+      <div class="project">
+        <h3>Tabmeet <small>Browser</small></h3>
+        <p>A browser extension that summarizes and compares the tabs you choose, then points back at the original sources.</p>
+        <a class="url" href="https://www.tabmeet.com">tabmeet.com</a>
+      </div>
+      <div class="project">
+        <h3>Stackduck <small>Dev tools</small></h3>
+        <p>Project health, errors, users, and uptime for every app, from one portfolio.</p>
+        <a class="url" href="https://stackduck.app">stackduck.app</a>
+      </div>
+    </div>
+    <p class="more"><strong>Also:</strong> icebloop (live polls and icebreakers for Zoom, Meet, and Teams) · Fieldshift (crop-rotation decision support with NASA Earth data) · Recoverly, NodeDots, Snapsme, Enrollocus on GitHub.</p>
+  </section>
+
+  <section class="two-col">
+    <div>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head"><h3>M.Ed, Educational Technology</h3><span class="when">2018 – 2022</span></div>
+        <p class="sub">National Open University of Nigeria</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><h3>B.Sc (Ed), Statistics / Computer Science</h3><span class="when">2011 – 2016</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Certifications</h2>
+      <ul class="plain">
+        <li>IBM AI Developer</li>
+        <li>IBM Software Developer</li>
+        <li>Software Developer (3MTT)</li>
+        <li>Google Project Management Professional Certificate</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="quote">“I don’t think the answer is to resist AI. It’s to use it without surrendering the intellectual independence that makes us valuable in the first place.”<span>— @xukobong</span></div>
+
+</div>
+</body>
+</html>

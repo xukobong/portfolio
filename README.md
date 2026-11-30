@@ -22,6 +22,9 @@ npx serve .
 ## Update projects
 Project cards are plain HTML in `index.html` (`#featured-grid` for case studies, `#projects-grid` for the rest). Case-study images are 1200×750 WebP screenshots.
 
+## CV
+`saviour-ukobong-cv.pdf` is generated from `cv/source.html` (kept out of the deployed site by `.vercelignore`). To update it, edit the HTML, open it through a local server (for example `npx serve .` then `/cv/source.html`), and print to PDF at A4 with margins set to Default and background graphics on. Save over `saviour-ukobong-cv.pdf`.
+
 ## Notes feed
 `/api/medium` fetches `https://medium.com/feed/@xukobong` on the server and Vercel caches the result for an hour, so the page doesn't depend on third-party CORS proxies. Posts appear automatically once they're published on Medium.
 
