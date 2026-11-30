@@ -961,6 +961,11 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -0.025em; }
 .newsletter-form button { min-height: 44px; }
 .newsletter-note { color: var(--text-3); font-size: 0.88rem; }
 .contact-links { gap: 0.5rem; }
+.book-call { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.book-call-btn { display: inline-flex; align-items: center; gap: 0.55rem; }
+.book-call-btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.book-call-btn[aria-busy="true"] { cursor: progress; opacity: 0.85; }
+.book-call p { margin: 0; color: var(--text-3); font-size: 0.95rem; }
 .contact-card { color: #f4f5f7; }
 .contact-card:hover, .contact-card:focus-visible { background: #1a1f28; }
 .reach { border: 1px solid #606875; border-radius: 0; background: #101319; box-shadow: none; }

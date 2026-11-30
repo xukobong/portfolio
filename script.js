@@ -358,7 +358,66 @@ function setupNewsletter() {
   });
 }
 
+let calendlyLoader;
+
+// Calendly's widget is only fetched when a visitor shows intent (hover, focus, or click),
+// so the rest of the page never pays for it.
+function loadCalendly() {
+  if (window.Calendly) return Promise.resolve();
+  if (calendlyLoader) return calendlyLoader;
+
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "https://assets.calendly.com/assets/external/widget.css";
+  document.head.appendChild(css);
+
+  calendlyLoader = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    script.onload = () => (window.Calendly ? resolve() : reject(new Error("Calendly unavailable")));
+    script.onerror = () => reject(new Error("Calendly failed to load"));
+    setTimeout(() => reject(new Error("Calendly timed out")), 8000);
+    document.head.appendChild(script);
+  }).catch((error) => {
+    calendlyLoader = undefined;
+    throw error;
+  });
+  return calendlyLoader;
+}
+
+function setupBooking() {
+  const link = document.querySelector("[data-calendly-url]");
+  if (!link) return;
+  const url = link.dataset.calendlyUrl;
+  const label = link.querySelector(".book-call-label");
+  const warm = () => loadCalendly().catch(() => {});
+
+  link.addEventListener("pointerenter", warm, { once: true });
+  link.addEventListener("focus", warm, { once: true });
+
+  link.addEventListener("click", async (event) => {
+    // Let modified clicks (new tab, new window) behave like a normal link.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+
+    const original = label.textContent;
+    link.setAttribute("aria-busy", "true");
+    label.textContent = "Opening calendar…";
+    try {
+      await loadCalendly();
+      window.Calendly.initPopupWidget({ url });
+    } catch (error) {
+      window.location.href = url;
+    } finally {
+      link.removeAttribute("aria-busy");
+      label.textContent = original;
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  setupBooking();
   setupNav();
   setupDiscordHandle();
   loadGithub();
