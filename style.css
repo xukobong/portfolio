@@ -1061,3 +1061,13 @@ footer.site-footer a:focus-visible { outline: 2px solid var(--purple); outline-o
   .projects-grid.featured { padding: 0; }
 }
 
+
+/* Four case studies as a 2x2 grid: screenshot on top, copy below. */
+@media (min-width: 761px) {
+  .projects-grid.featured { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .projects-grid.featured .case-study-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .projects-grid.featured .case-study-visual { min-height: 0; aspect-ratio: 16 / 10; border-bottom: 1px solid rgba(188, 198, 216, .25); }
+  .projects-grid.featured .case-study-copy { justify-content: flex-start; }
+  .projects-grid.featured .case-study-facts { grid-template-columns: 1fr; gap: 0.6rem; }
+  .projects-grid.featured .case-study-link { margin-top: auto; }
+}

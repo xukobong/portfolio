@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>og.jpg source</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Oxanium:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Source for og.jpg (1200x630). Screenshot this page at exactly that size. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #0a0c10; color: #f3f4f6; font-family: "Inter", sans-serif; }
+  .frame {
+    position: absolute; inset: 36px;
+    display: grid; grid-template-columns: 1fr 380px; align-items: center; gap: 48px;
+    padding: 0 64px;
+    border: 1px solid #777e8a;
+    background: linear-gradient(135deg, rgba(23, 27, 36, .95), rgba(11, 14, 19, .9));
+  }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 22px; height: 22px; }
+  .frame::before { left: 20px; top: 20px; border-top: 5px solid #ff8618; border-left: 5px solid #ff8618; }
+  .frame::after { right: 20px; bottom: 20px; border-bottom: 5px solid #9b68ff; border-right: 5px solid #9b68ff; }
+  .kicker { font-size: 22px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #f1f2f4; }
+  .kicker span { color: #ff8618; margin: 0 12px; }
+  h1 { margin-top: 22px; font: 700 112px/0.95 "Oxanium", sans-serif; letter-spacing: -0.035em; }
+  .line { margin-top: 26px; font: 600 42px/1.15 "Oxanium", sans-serif; letter-spacing: -0.02em; color: #f6f7f9; }
+  .line span { color: #ff8618; }
+  .url { margin-top: 34px; font-size: 22px; font-weight: 500; color: #c7b1ff; }
+  .art {
+    height: 380px; display: grid; place-items: center;
+    border: 1px solid #676e7a;
+    background-color: #0e1117;
+    background-image: linear-gradient(rgba(193, 204, 224, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(193, 204, 224, 0.08) 1px, transparent 1px);
+    background-size: 19px 19px;
+  }
+  .art img { width: 310px; height: 310px; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div>
+      <p class="kicker">Developer<span>/</span>Web3 builder</p>
+      <h1>xukobong</h1>
+      <p class="line">Software and<br>on-chain products,<br><span>built in public.</span></p>
+      <p class="url">xukobong.vercel.app</p>
+    </div>
+    <div class="art"><img src="../hero-avatar.webp" alt=""></div>
+  </div>
+</body>
+</html>
